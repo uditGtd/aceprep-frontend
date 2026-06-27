@@ -1,0 +1,317 @@
+.site-header {
+  border-bottom: 1px solid var(--border);
+  background: var(--white);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 76px;
+}
+
+.site-header__logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.site-header__logo-img {
+  height:95px;
+  width: auto;
+  object-fit: contain;
+}
+
+.site-header__nav ul {
+  display: flex;
+  gap: 32px;
+}
+
+.site-header__nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+.site-header__nav a:hover {
+  color: var(--primary);
+}
+
+.site-header__caret {
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  margin-top: -3px;
+}
+
+.site-header__nav-item {
+  position: relative;
+}
+
+.site-header__nav ul.site-header__submenu {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 0;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 190px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+  z-index: 20;
+}
+
+.site-header__nav-item:hover .site-header__submenu,
+.site-header__nav-item:focus-within .site-header__submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.site-header__submenu li {
+  width: 100%;
+}
+
+.site-header__submenu a {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.site-header__submenu a:hover {
+  background: var(--bg-soft);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ── Hamburger Button ── */
+.site-header__hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.site-header__hamburger span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--text-h);
+  border-radius: 999px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  transform-origin: center;
+}
+
+.site-header__hamburger.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.site-header__hamburger.is-open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.site-header__hamburger.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.site-header__hamburger:hover {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 6%, white);
+}
+
+/* ── Backdrop ── */
+.mobile-nav__backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 24, 60, 0.45);
+  backdrop-filter: blur(3px);
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.mobile-nav__backdrop.is-visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ── Drawer ── */
+.mobile-nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100dvh;
+  width: min(340px, 88vw);
+  background: var(--white);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.35s ease;
+  box-shadow: none;
+  overflow-y: auto;
+}
+
+.mobile-nav.is-open {
+  transform: translateX(0);
+  box-shadow: -8px 0 40px rgba(0, 0, 0, 0.12);
+}
+
+.mobile-nav__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.mobile-nav__close {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  color: var(--text-h);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.mobile-nav__close:hover {
+  background: var(--bg-soft);
+  border-color: var(--text-h);
+}
+
+.mobile-nav__nav {
+  flex: 1;
+  padding: 12px 0;
+}
+
+.mobile-nav__nav > ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 12px;
+}
+
+.mobile-nav__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-h);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.mobile-nav__link:hover,
+.mobile-nav__link--dropdown.is-open {
+  background: color-mix(in srgb, var(--primary) 8%, white);
+  color: var(--primary);
+}
+
+.mobile-nav__chevron {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+}
+
+.mobile-nav__chevron.is-open {
+  transform: rotate(-135deg);
+}
+
+.mobile-nav__sub {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 0 4px 14px;
+  margin: 0 12px;
+}
+
+.mobile-nav__sublink {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.mobile-nav__sublink:hover {
+  background: var(--bg-soft);
+  color: var(--primary);
+}
+
+.mobile-nav__footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .site-header__nav {
+    display: none;
+  }
+
+  .site-header__hamburger {
+    display: flex;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-header__actions .btn--outline,
+  .site-header__actions .btn--primary {
+    display: none;
+  }
+}

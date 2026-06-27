@@ -1,0 +1,118 @@
+.team {
+  background: var(--bg-soft);
+}
+
+.team__carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.team__track {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.team__track::-webkit-scrollbar {
+  display: none;
+}
+
+.team-card {
+  scroll-snap-align: start;
+  background: var(--white);
+  border-radius: 14px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.team-card__avatar {
+  display: inline-flex;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  padding: 4px;
+  margin-bottom: 18px;
+}
+
+.team-card__avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.team-card__name {
+  font-size: 17px;
+  color: var(--primary-dark);
+  margin-bottom: 4px;
+}
+
+.team-card__role {
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.team-card__socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.team-card__social-link {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--bg-soft);
+  color: var(--text-h);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.team-card__social-link:hover {
+  background: var(--primary);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.team__arrow {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  font-size: 20px;
+  color: var(--text-h);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.team__arrow:hover {
+  background: var(--primary);
+  color: var(--white);
+}
+
+@media (max-width: 1024px) {
+  .team__track {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .team__track {
+    grid-template-columns: 1fr;
+  }
+}

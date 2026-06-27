@@ -1,0 +1,165 @@
+.section.newsletter {
+  background: var(--bg-soft);
+}
+
+.newsletter__card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+  background: #00305c;
+  border-radius: 24px;
+  padding: 56px 64px;
+}
+
+/* Left */
+.newsletter__copy h2 {
+  color: var(--white);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+.newsletter__copy p {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.newsletter__trust {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.newsletter__trust-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  flex-shrink: 0;
+}
+
+/* Right */
+.newsletter__form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.newsletter__label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.newsletter__field {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  padding: 6px 6px 6px 18px;
+  transition: border-color 0.2s ease;
+}
+
+.newsletter__field:focus-within {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.newsletter__field input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: none;
+  color: var(--white);
+  font-size: 14px;
+  font-family: inherit;
+  height: 44px;
+}
+
+.newsletter__field input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.newsletter__submit {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, var(--accent), #ffd25c);
+  color: var(--text-h);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.newsletter__submit:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.newsletter__hint {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.newsletter__hint a {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: underline;
+}
+
+@media (max-width: 860px) {
+  .newsletter__card {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 40px 32px;
+    text-align: center;
+  }
+
+  .newsletter__trust {
+    justify-content: center;
+  }
+
+  .newsletter__form {
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 480px) {
+  .newsletter__card {
+    padding: 32px 20px;
+    border-radius: 18px;
+  }
+
+  .newsletter__copy h2 {
+    font-size: 24px;
+  }
+
+  .newsletter__field {
+    flex-direction: column;
+    border-radius: 14px;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .newsletter__field input {
+    width: 100%;
+    text-align: center;
+    height: 40px;
+  }
+
+  .newsletter__submit {
+    width: 100%;
+    border-radius: 10px;
+  }
+}

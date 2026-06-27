@@ -1,0 +1,174 @@
+.process {
+  background: var(--bg-soft);
+}
+
+.process__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+}
+
+/* ── Left ── */
+.process__left {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.process__content-wrap {
+  min-height: 180px;
+  margin-top: 24px;
+  overflow: hidden;
+}
+
+/* Left-to-right swipe in */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.process__content {
+  animation: slideInLeft 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.process__title {
+  font-size: clamp(26px, 3vw, 44px);
+  font-weight: 800;
+  color: var(--text-h);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.process__accent {
+  display: block;
+  width: 52px;
+  height: 3px;
+  background: var(--primary);
+  border-radius: 999px;
+  margin-bottom: 20px;
+}
+
+.process__desc {
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.75;
+  max-width: 420px;
+}
+
+/* ── Controls ── */
+.process__controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 36px;
+}
+
+.process__dots {
+  display: flex;
+  gap: 8px;
+}
+
+.process__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.process__dot--active {
+  background: var(--primary);
+  transform: scale(1.35);
+}
+
+.process__arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  color: var(--text-h);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  flex-shrink: 0;
+}
+
+.process__arrow:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* ── Right — number with image clipped ── */
+.process__right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  overflow: hidden;
+}
+
+/* Left-to-right swipe in for number */
+@keyframes slideInLeftNum {
+  from {
+    opacity: 0;
+    transform: translateX(-80px) scale(1.1);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.process__num-wrap {
+  animation: slideInLeftNum 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.process__num {
+  font-size: clamp(140px, 20vw, 280px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  background-size: 120%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+  display: block;
+  transition: background-position 0.15s ease-out;
+}
+
+/* ── Responsive ── */
+@media (max-width: 860px) {
+  .process__inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .process__right {
+    min-height: 200px;
+    order: -1;
+  }
+
+  .process__num {
+    font-size: clamp(100px, 28vw, 180px);
+  }
+
+  .process__content-wrap {
+    min-height: 160px;
+  }
+}

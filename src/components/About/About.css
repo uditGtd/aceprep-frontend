@@ -1,0 +1,134 @@
+.section.about-home {
+  background: var(--white);
+}
+
+.about-home__inner {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.about-home__media {
+  position: relative;
+  padding: 0 28px 32px 0;
+}
+
+.about-home__image-main {
+  width: 100%;
+  aspect-ratio: 4 / 4.6;
+  object-fit: cover;
+  border-radius: 18px;
+  display: block;
+}
+
+.about-home__image-secondary {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 46%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 6px solid var(--white);
+  box-shadow: var(--shadow);
+}
+
+.about-home__badge {
+  position: absolute;
+  left: -8px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--white);
+  border-radius: 14px;
+  padding: 16px 20px;
+  box-shadow: 0 24px 45px -12px rgba(22, 112, 232, 0.45);
+  animation: about-home-float 3s ease-in-out infinite;
+}
+
+@keyframes about-home-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.about-home__badge strong {
+  font-size: 26px;
+  color: var(--primary);
+  line-height: 1;
+}
+
+.about-home__badge span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+
+.about-home__content h2 {
+  font-size: 32px;
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+
+.about-home__content > p {
+  margin-bottom: 30px;
+}
+
+.about-home__stats {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.about-home__stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.about-home__stat-divider {
+  position: absolute;
+  left: -12px;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: var(--border);
+}
+
+.about-home__stat strong {
+  font-size: 26px;
+  color: var(--text-h);
+  line-height: 1;
+}
+
+.about-home__stat span {
+  font-size: 13px;
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .about-home__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .about-home__media {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-home__stats {
+    flex-wrap: wrap;
+    gap: 20px 28px;
+  }
+}

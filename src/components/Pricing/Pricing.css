@@ -1,0 +1,159 @@
+.pricing__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pricing__toggle .is-active {
+  color: var(--text-h);
+}
+
+.pricing__save {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--success);
+  background: #e3f7ec;
+  padding: 2px 8px;
+  border-radius: 20px;
+  margin-left: 4px;
+}
+
+.pricing__switch {
+  width: 50px;
+  height: 28px;
+  border-radius: 30px;
+  border: none;
+  background: var(--border);
+  position: relative;
+  transition: background-color 0.2s ease;
+}
+
+.pricing__switch.is-yearly {
+  background: var(--primary);
+}
+
+.pricing__switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--white);
+  transition: transform 0.2s ease;
+}
+
+.pricing__switch.is-yearly .pricing__switch-knob {
+  transform: translateX(22px);
+}
+
+.pricing__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.pricing-card {
+  position: relative;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px 28px;
+  box-shadow: 0 12px 30px -16px rgba(20, 30, 60, 0.18);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.pricing-card:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-3px);
+}
+
+.pricing-card.is-highlighted {
+  border-color: var(--primary);
+  box-shadow: 0 18px 40px -16px rgba(22, 112, 232, 0.35);
+}
+
+.pricing-card.is-highlighted:hover {
+  box-shadow: 0 22px 48px -16px rgba(22, 112, 232, 0.45);
+}
+
+.pricing-card__badge {
+  position: absolute;
+  top: -13px;
+  right: 28px;
+  background: var(--primary);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 20px;
+}
+
+.pricing-card__name {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.pricing-card__tagline {
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.pricing-card__price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 26px;
+}
+
+.pricing-card__currency {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.pricing-card__amount {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--text-h);
+  line-height: 1;
+}
+
+.pricing-card__period {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.pricing-card__features {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.pricing-card__features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-h);
+}
+
+.pricing-card__cta {
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .pricing__grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}
